@@ -1,0 +1,35 @@
+{
+  "config": "configs/base.yaml",
+  "ssl_name": "ssl_noalign",
+  "seed": 0,
+  "task": "regression",
+  "target": "state",
+  "n_subjects": 51,
+  "metrics": {
+    "ssl_linear_subject": {
+      "pearson": 0.3323228821322256,
+      "spearman": 0.38429509117386257,
+      "mae": 8.033275005864162,
+      "rmse": 9.883787439481782,
+      "r2": 0.0835885033102538,
+      "spearman_ci": [
+        0.38429509117386257,
+        0.12740649131034115,
+        0.5966252055143892
+      ],
+      "permutation": {
+        "observed": 0.38429509117386257,
+        "p_value": 0.0061987602479504095,
+        "null_mean": 0.003191819724243027,
+        "null_sd": 0.14151905668772383
+      },
+      "n_scored": 51
+    }
+  },
+  "confounds": {
+    "ssl_linear_subject": {
+      "pred_age_r": -0.25394168147175405,
+      "pred_sex_r": -0.08167498580408694
+    }
+  }
+}

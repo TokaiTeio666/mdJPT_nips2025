@@ -17,8 +17,9 @@
 | `state_ssl_shuffle/` | 对照：窗口时序打乱的预训练 |
 | `state_ec/` | 闭眼条件 |
 | `state_all/` | 睁眼 + 闭眼合并 |
-| `state_cls_eo/` | 中位数分类（探索性） |
+| `state_cls_eo/` | 中位数分类（初版，探索性） |
 | `state_seed1/` | 第二个折划分种子（重新预训练） |
+| `improved/` | **改进套件**：下游调参表、最终回归模型（MAE+CL）、非周期特征分类（5 个折划分种子） |
 
 ## 次目标：STAI-T 与 BIS，睁眼条件
 

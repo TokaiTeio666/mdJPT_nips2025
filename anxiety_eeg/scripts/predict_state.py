@@ -3,8 +3,8 @@
 Example:
     python scripts/predict_state.py --set sub-XXXX_task-rest_desc-preproc_eeg.set \
         --events sub-XXXX_task-rest_events.tsv \
-        --probe-dir results/state_full_eo/probes \
-        --ssl-dir runs/ssl/ssl_align/seed0
+        --probe-dir results/state_noalign_eo/probes \
+        --ssl-dir runs/ssl/ssl_noalign/seed0
 
 The model is an ensemble of 5 fold-specific SSL encoders + Ridge probes, trained
 only on the corresponding training subjects.  Research estimate, not a
@@ -56,8 +56,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True)
     ap.add_argument("--events", required=True)
-    ap.add_argument("--probe-dir", default="results/state_full_eo/probes")
-    ap.add_argument("--ssl-dir", default="runs/ssl/ssl_align/seed0")
+    ap.add_argument("--probe-dir", default="results/state_noalign_eo/probes")
+    ap.add_argument("--ssl-dir", default="runs/ssl/ssl_noalign/seed0")
     ap.add_argument("--block", default=None, choices=["all", "eo", "ec"])
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()

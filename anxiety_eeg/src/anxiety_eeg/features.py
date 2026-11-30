@@ -21,6 +21,50 @@ def hjorth(x: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return activity, mobility, complexity
 
 
+def aperiodic_features(
+    windows: np.ndarray,
+    sfreq: float,
+    nperseg: int = 256,
+    fit_range: tuple[float, float] = (2.0, 40.0),
+) -> np.ndarray:
+    """FOOOF-style 1/f slope + band residual power per window.
+
+    For every window and channel the log PSD is fitted with
+    ``log10(P) = b - slope * log10(f)`` over ``fit_range``.  We keep the slope
+    (an arousal / excitation-inhibition proxy) and the mean residual log power
+    in delta/theta/alpha/beta/gamma, i.e. power above the aperiodic background.
+    Returns ``[N, C * (1 + 5)]``.
+    """
+    from scipy.signal import welch
+
+    n, c, t = windows.shape
+    nperseg = min(nperseg, t)
+    freqs, psd = welch(
+        windows.astype(np.float64),
+        fs=sfreq,
+        nperseg=nperseg,
+        noverlap=nperseg // 2,
+        axis=-1,
+        detrend="constant",
+    )
+    psd = np.maximum(psd, 1e-12)
+    m = (freqs >= fit_range[0]) & (freqs <= fit_range[1])
+    lf = np.log10(freqs[m])
+    lp = np.log10(psd[:, :, m])
+    design = np.stack([lf, np.ones_like(lf)], axis=1)  # [F, 2]
+    coef = np.linalg.lstsq(design, lp.transpose(0, 2, 1).reshape(-1, len(lf)).T, rcond=None)[0]
+    coef = coef.T.reshape(n, c, 2)  # [N, C, 2] (slope, intercept)
+    fit = coef[..., 0, None] * lf[None, None, :] + coef[..., 1, None]
+    resid = lp - fit
+
+    blocks = [coef[..., 0]]
+    for band in ("delta", "theta", "alpha", "beta", "gamma"):
+        lo, hi = BANDS[band]
+        bm = (freqs[m] >= lo) & (freqs[m] < hi)
+        blocks.append(resid[:, :, bm].mean(-1))
+    return np.concatenate(blocks, axis=1).astype(np.float32)
+
+
 def bandpower_features(
     windows: np.ndarray,
     sfreq: float,

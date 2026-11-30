@@ -41,27 +41,39 @@ python -m venv --system-site-packages .venv
 
 # 4. 自监督预训练（按外层折，仅训练被试）
 .\.venv\Scripts\python scripts\run_ssl.py --name ssl_align
+.\.venv\Scripts\python scripts\run_ssl.py --name ssl_noalign --overrides '{"w_coral":0}'
 
 # 5. 下游回归/分类与基线（主分析：状态焦虑，睁眼条件）
-.\.venv\Scripts\python scripts\run_downstream.py --ssl-name ssl_align --task regression --target state --block eo --out state_controls_eo
+.\.venv\Scripts\python scripts\run_downstream.py --ssl-name ssl_noalign --task regression --target state --block eo --out state_noalign_eo
 
-# 6. 汇总、统计与作图
+# 6. 改进套件：缓存 SSL 特征、嵌套调参、非周期特征分类
+.\.venv\Scripts\python scripts\cache_ssl_features.py --runs ssl_align,ssl_noalign,ssl_mae,ssl_cl --seeds 0 --blocks eo,ec,all
+.\.venv\Scripts\python scripts\run_improved.py
+
+# 7. 汇总、统计与作图
 .\.venv\Scripts\python scripts\stats_tables.py
 .\.venv\Scripts\python scripts\make_report_assets.py
+.\.venv\Scripts\python scripts\make_improved_assets.py
 
-# 7. 验收：报告数字一致性 + 泄漏/统计回归测试
+# 8. 生成排版后的 HTML / DOCX
+.\.venv\Scripts\python scripts\build_report.py
+
+# 9. 验收：报告数字一致性 + 泄漏/统计回归测试
 .\.venv\Scripts\python scripts\verify_report_numbers.py
 .\.venv\Scripts\python -m pytest tests -q
 ```
 
 ## 主要结果（STAI-S，睁眼，5 折按被试分组交叉验证，N=51）
 
-| 方法 | 被试级 Spearman ρ | 95% CI | 置换 p |
-|---|---:|---|---:|
-| **SSL 编码器 + Ridge（主模型）** | **0.36** | [0.11, 0.57] | **0.010** |
-| 随机编码器 + Ridge | −0.05 | [−0.33, 0.24] | 0.71 |
-| 频带功率 + Ridge | 0.05 | [−0.23, 0.31] | 0.75 |
-| 人口学 | −0.06 | [−0.34, 0.23] | 0.66 |
+| 方法 | 被试级 Spearman ρ | 95% CI | 置换 p | MAE | MSE |
+|---|---:|---|---:|---:|---:|
+| **SSL 编码器（MAE+CL）+ Ridge（最终模型）** | **0.384** | [0.12, 0.60] | **0.0064** | **8.03** | **97.7** |
+| SSL 编码器（MAE+CL+CORAL）+ Ridge | 0.364 | [0.11, 0.57] | 0.010 | 8.09 | 98.4 |
+| 随机编码器 + Ridge | −0.05 | [−0.33, 0.24] | 0.71 | 12.08 | 321.3 |
+| 频带功率 + Ridge | 0.05 | [−0.23, 0.31] | 0.75 | 10.30 | 167.5 |
+| 人口学 | −0.06 | [−0.34, 0.23] | 0.66 | 8.36 | 110.3 |
+
+**高/低状态焦虑分类**：非周期（1/f）斜率 + 去背景残差频带功率（192 维）→ PCA → L2 逻辑回归，5 个折划分种子 **AUC = 0.727 ± 0.018、平衡准确率 = 0.657 ± 0.028**（各种子置换 p ≤ 0.019）。
 
 STAI-T 与 BIS 不可预测（|ρ| ≤ 0.13，p > 0.4）。详见 [`report/结题报告.md`](report/结题报告.md)。
 

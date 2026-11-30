@@ -1,12 +1,15 @@
-"""Verify that numbers quoted in the report match metrics.json exactly."""
+"""Verify that numbers quoted in the report match saved metrics exactly."""
 from __future__ import annotations
 
 import json
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 
+# results/<run>/metrics.json -> metrics[<variant>][<key>]
 CHECKS = [
     ("state_controls_eo", "ssl_linear_subject", "spearman", 0.364),
     ("state_controls_eo", "ssl_linear_subject", "mae", 8.09),
@@ -18,6 +21,7 @@ CHECKS = [
     ("state_ssl_mae", "ssl_linear_subject", "spearman", 0.233),
     ("state_ssl_cl", "ssl_linear_subject", "spearman", 0.303),
     ("state_ssl_noalign", "ssl_linear_subject", "spearman", 0.384),
+    ("state_ssl_noalign", "ssl_linear_subject", "mae", 8.03),
     ("state_ssl_shuffle", "ssl_linear_subject", "spearman", 0.270),
     ("state_ec", "ssl_linear_subject", "spearman", 0.213),
     ("state_all", "ssl_linear_subject", "spearman", 0.172),
@@ -26,6 +30,22 @@ CHECKS = [
     ("ssl_align_regression_bis_eo_seed0", "ssl_linear_subject", "spearman", 0.042),
     ("ssl_align_regression_bis_eo_seed0", "ssl_finetune", "spearman", -0.356),
 ]
+
+# results/improved/regression_<run>_seed0.json -> top-level key
+REG_CHECKS = [
+    ("regression_ssl_noalign_seed0.json", "spearman", 0.384),
+    ("regression_ssl_noalign_seed0.json", "mae", 8.033),
+    ("regression_ssl_noalign_seed0.json", "mse", 97.689),
+    ("regression_ssl_noalign_seed0.json", "r2", 0.084),
+    ("regression_ssl_align_seed0.json", "spearman", 0.364),
+    ("regression_ssl_align_seed0.json", "mse", 98.402),
+    ("regression_ssl_noalign_seed1.json", "spearman", 0.165),
+    ("regression_ssl_noalign_seed1.json", "mae", 8.38),
+    ("regression_ssl_noalign_seed1.json", "mse", 117.421),
+]
+
+# results/improved/classification_aperiodic.csv -> columns
+CLS_CHECKS = {"auc": 0.727, "balanced_accuracy": 0.657, "accuracy": 0.651}
 
 TOL = 0.006
 
@@ -43,7 +63,32 @@ def main() -> int:
         if abs(got - expect) > TOL:
             print(f"MISMATCH {run} {var} {key}: got {got:.3f}, report says {expect:.3f}")
             bad += 1
-    print(f"{len(CHECKS) - bad}/{len(CHECKS)} report numbers verified")
+
+    for fname, key, expect in REG_CHECKS:
+        p = ROOT / "results" / "improved" / fname
+        if not p.exists():
+            print(f"MISSING {p}")
+            bad += 1
+            continue
+        got = json.loads(p.read_text(encoding="utf-8"))[key]
+        if abs(got - expect) > TOL:
+            print(f"MISMATCH {fname} {key}: got {got:.3f}, report says {expect:.3f}")
+            bad += 1
+
+    p = ROOT / "results" / "improved" / "classification_aperiodic.csv"
+    if p.exists():
+        df = pd.read_csv(p)
+        for key, expect in CLS_CHECKS.items():
+            got = float(df[key].mean())
+            if abs(got - expect) > TOL:
+                print(f"MISMATCH classification mean {key}: got {got:.3f}, report says {expect:.3f}")
+                bad += 1
+    else:
+        print(f"MISSING {p}")
+        bad += 1
+
+    total = len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS)
+    print(f"{total - bad}/{total} report numbers verified")
     return 1 if bad else 0
 
 
