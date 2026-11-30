@@ -26,6 +26,12 @@ improve:
 	$(PY) scripts/cache_ssl_features.py --runs ssl_align,ssl_noalign,ssl_mae,ssl_cl --seeds 0 --blocks eo,ec,all
 	$(PY) scripts/run_improved.py
 
+correct:
+	$(PY) scripts/apply_event_correction.py
+	$(PY) scripts/run_ssl.py --config configs/base_corrected.yaml --name ssl_noalign_corr --seed 0 --overrides '{"w_coral":0}'
+	$(PY) scripts/cache_ssl_features.py --config configs/base_corrected.yaml --runs ssl_noalign_corr --seeds 0 --blocks eo
+	$(PY) scripts/eval_corrected.py --run ssl_noalign_corr --seed 0
+
 assets:
 	$(PY) scripts/replicate_literature.py
 	$(PY) scripts/eval_block_probe.py

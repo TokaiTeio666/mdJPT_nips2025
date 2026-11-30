@@ -47,6 +47,21 @@ REG_CHECKS = [
 # results/improved/classification_aperiodic.csv -> columns
 CLS_CHECKS = {"auc": 0.727, "balanced_accuracy": 0.657, "accuracy": 0.651}
 
+# results/improved_corrected/summary.json -> nested keys
+CORR_CHECKS = [
+    (("exclude5", "spearman"), 0.419),
+    (("exclude5", "mae"), 8.20),
+    (("exclude5", "mse"), 103.434),
+    (("exclude5", "permutation", "p_value"), 0.0031),
+    (("corrected_retrain_seed0", "spearman"), 0.062),
+    (("corrected_retrain_seed0", "mae"), 12.03),
+    (("corrected_retrain_seed0", "mse"), 249.1),
+    (("classification_corrected", "auc_mean"), 0.721),
+    (("classification_corrected", "auc_sd"), 0.014),
+    (("classification_corrected", "balanced_accuracy_mean"), 0.664),
+    (("classification_corrected", "balanced_accuracy_sd"), 0.017),
+]
+
 TOL = 0.006
 
 
@@ -87,7 +102,22 @@ def main() -> int:
         print(f"MISSING {p}")
         bad += 1
 
-    total = len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS)
+    p = ROOT / "results" / "improved_corrected" / "summary.json"
+    if p.exists():
+        s = json.loads(p.read_text(encoding="utf-8"))
+        for path, expect in CORR_CHECKS:
+            got = s
+            for key in path:
+                got = got[key]
+            got = float(got)
+            if abs(got - expect) > TOL:
+                print(f"MISMATCH corrected {'.'.join(path)}: got {got:.3f}, report says {expect:.3f}")
+                bad += 1
+    else:
+        print(f"MISSING {p}")
+        bad += 1
+
+    total = len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS) + len(CORR_CHECKS)
     print(f"{total - bad}/{total} report numbers verified")
     return 1 if bad else 0
 
