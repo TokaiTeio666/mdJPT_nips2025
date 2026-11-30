@@ -1,0 +1,23 @@
+{
+  "ssl_align": {
+    "eo_ec_auc_mean": 0.723606094320402,
+    "eo_ec_auc_sd": 0.017579714680861794,
+    "subject_accuracy_mean": 0.841278401970096,
+    "subject_accuracy_sd": 0.014049562995827781,
+    "n_folds": 5
+  },
+  "ssl_noalign": {
+    "eo_ec_auc_mean": 0.7247390221920714,
+    "eo_ec_auc_sd": 0.01860259378411913,
+    "subject_accuracy_mean": 0.8418799503572247,
+    "subject_accuracy_sd": 0.012940132099340983,
+    "n_folds": 5
+  },
+  "ssl_mae": {
+    "eo_ec_auc_mean": 0.699980419046135,
+    "eo_ec_auc_sd": 0.02492085129556005,
+    "subject_accuracy_mean": 0.7706578291376328,
+    "subject_accuracy_sd": 0.04211224316776509,
+    "n_folds": 5
+  }
+}

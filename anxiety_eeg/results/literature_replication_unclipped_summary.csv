@@ -1,0 +1,17 @@
+channel,block,band,target,n,r,p
+Fz,EO,theta,stai_trait,51,0.078,0.5873
+Fz,EO,theta,bis_total,46,0.005,0.9727
+Fz,EO,alpha,stai_trait,51,-0.105,0.4642
+Fz,EO,alpha,bis_total,46,-0.235,0.1163
+Fz,EC,theta,stai_trait,51,0.071,0.6183
+Fz,EC,theta,bis_total,46,-0.031,0.8374
+Fz,EC,alpha,stai_trait,51,0.037,0.7953
+Fz,EC,alpha,bis_total,46,0.121,0.4218
+Pz,EO,theta,stai_trait,51,-0.057,0.6898
+Pz,EO,theta,bis_total,46,0.092,0.5414
+Pz,EO,alpha,stai_trait,51,-0.162,0.2556
+Pz,EO,alpha,bis_total,46,-0.044,0.7711
+Pz,EC,theta,stai_trait,51,-0.026,0.8566
+Pz,EC,theta,bis_total,46,0.115,0.4457
+Pz,EC,alpha,stai_trait,51,0.026,0.858
+Pz,EC,alpha,bis_total,46,0.203,0.1758

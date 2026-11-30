@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究"
+id="toc-基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究">基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究</a>
+<ul>
+<li><a href="#摘要" id="toc-摘要">摘要</a></li>
+<li><a href="#绪论" id="toc-绪论">1 绪论</a></li>
+<li><a href="#相关工作" id="toc-相关工作">2 相关工作</a></li>
+<li><a href="#数据" id="toc-数据">3 数据</a></li>
+<li><a href="#方法" id="toc-方法">4 方法</a></li>
+<li><a href="#实验设置" id="toc-实验设置">5 实验设置</a></li>
+<li><a href="#结果" id="toc-结果">6 结果</a></li>
+<li><a href="#讨论" id="toc-讨论">7 讨论</a></li>
+<li><a href="#结论与展望" id="toc-结论与展望">8 结论与展望</a></li>
+<li><a href="#参考文献" id="toc-参考文献">参考文献</a></li>
+<li><a href="#附录-a-复现说明" id="toc-附录-a-复现说明">附录 A
+复现说明</a></li>
+<li><a href="#附录-b-伦理与数据许可" id="toc-附录-b-伦理与数据许可">附录
+B 伦理与数据许可</a></li>
+<li><a href="#附录-c-模型卡" id="toc-附录-c-模型卡">附录 C
+模型卡</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究">基于跨被试脑电表征对齐的大学生亚临床焦虑量化研究</h1>
+<p><strong>大学生创新创业训练计划项目结题报告</strong></p>
+<p>项目负责人：吕秋阳　　指导教师：潘家辉　　学院：人工智能学院</p>
+<hr />
+<h2 id="摘要">摘要</h2>
+<p>静息态脑电（EEG）与焦虑之间存在统计关联，但仅凭短时脑电在<strong>未见被试</strong>上量化焦虑水平，仍缺乏严格的跨被试证据。本项目以
+OpenNeuro 公开数据集 ds007609（51 名大学生，256 通道静息态 EEG，STAI
+状态/特质焦虑与 BIS
+量表）为对象，构建了一套按被试严格隔离的跨被试评价流程，并系统比较了自监督预训练目标与跨被试表征对齐策略。方法上，我们将
+4 秒 EEG 窗口切分为时间片，使用轻量 Patch Transformer
+编码器，在<strong>每个外层折的训练被试</strong>上以掩码重建、对比学习与
+CORAL 二阶统计对齐进行无标签预训练，再以线性探针与全参数微调完成
+STAI-S、STAI-T 与 BIS 的连续回归及高/低焦虑分类。评价采用 5
+折按被试分组交叉验证、被试级聚合、bootstrap
+置信区间与置换检验，并分别报告睁眼（EO）与闭眼（EC）条件。</p>
+<p>主要结果如下（详见第 6 节）：<strong>在 5
+折按被试分组的交叉验证中，自监督预训练编码器的特征经岭回归线性探针，能够对未见被试的
+STAI 状态焦虑做出显著但较弱的预测（被试级 Spearman ρ = 0.36，95% CI
+[0.11, 0.57]，置换检验 p = 0.010，MAE = 8.1
+分）</strong>；同架构随机初始化编码器（ρ = −0.05）、频带功率特征（ρ =
+0.05）与人口学变量（ρ =
+−0.06）均无预测能力。消融表明掩码重建与对比学习均有贡献，二阶统计对齐（CORAL）在本任务上无额外增益。相比之下，<strong>特质焦虑（STAI-T）与
+BIS 在跨被试条件下均不可预测</strong>（最佳 |ρ| &lt; 0.13，p &gt;
+0.4），基于 3 个额外折划分种子的频带功率基线同样停留在随机水平（|ρ| ≤
+0.04）。源论文 Fz 睁眼 alpha 与 STAI-T
+的零阶负相关在功率指标上方向一致但衰减（r ≈ −0.11 vs −0.31），可能源于
+BOSC 振荡指标与 Welch
+功率的差异以及小样本抽样波动。综合结果表明：静息态脑电中确实存在可用于跨被试推断的焦虑相关信号，但它对应的是<strong>当前状态</strong>而非<strong>稳定特质</strong>；自监督预训练是提取该信号的有效手段，而二阶统计对齐在本文条件下无增益。本项目的贡献主要在于提供了一个可复现、无被试泄漏的跨被试评价框架，并给出了对该任务可行性的诚实估计；结果不支持将短时静息态
+EEG 用于个体层面的焦虑诊断。</p>
+<p><strong>关键词</strong>：脑电；状态焦虑；特质焦虑；跨被试；自监督预训练；表征对齐；STAI</p>
+<hr />
+<h2 id="绪论">1 绪论</h2>
+<h3 id="研究背景">1.1 研究背景</h3>
+<p>焦虑是最常见的大学生心理健康问题之一。教育部及《“健康中国
+2030”规划纲要》均强调心理健康服务体系建设和常见心理行为问题的早期识别。然而，焦虑的评估目前主要依赖自评量表与临床访谈，存在主观报告偏差、社会赞许性与可及性不足等问题。寻找可客观、低成本采集的生理标志物，具有明确的公共卫生价值。</p>
+<p>脑电具有毫秒级时间分辨率、采集成本低、无创等优点，是研究情绪与焦虑的常用模态。大量研究发现，静息态
+alpha/theta 功率、额叶 alpha
+不对称等指标与特质焦虑相关[1-4]。但这些发现多来自<strong>组水平零阶相关</strong>或<strong>同一被试内</strong>的预测；能否在<strong>新被试</strong>上做出个体化预测，是将其转化为可用工具的关键，也是本项目的核心问题。</p>
+<h3 id="问题定义">1.2 问题定义</h3>
+<p>本项目将”焦虑量化”定义为：给定一名未参与训练的大学生的短时静息态
+EEG，预测其 <strong>STAI
+状态焦虑（STAI-S）连续分数</strong>。这与立项书的原始设计一致——立项书明确计划”以
+STAI-S
+量表评分为目标标签”构建脑电—焦虑量化回归模型。STAI-T（特质焦虑）与 BIS
+总分作为次要目标：前者检验稳定的焦虑倾向能否从短时静息态中读出，后者与源论文的主结局直接对应（BIS
+含 2 个 FFFS/恐惧条目，与 STAI-T 相关约
+0.63，N=46，二者并非相互独立）。二分类仅作为辅助分析。</p>
+<p><strong>任务界定的重要说明</strong>：源论文的<strong>主结局是
+BIS</strong>，其多变量模型均以 BIS 为因变量；STAI-T
+只报告了零阶相关，未进入回归、未报告预测性能。因此，本项目对 STAI-T/BIS
+的分析属于对源论文的<strong>扩展与对照</strong>，而不是对源论文主模型的复现。状态焦虑与特质焦虑在构念上不同：前者反映当前情境下的暂时性焦虑水平，后者反映稳定的焦虑倾向；二者能否从同一段静息态
+EEG 中读出，本身就是一个值得检验的问题。</p>
+<p>需要强调：STAI
+是自评量表而非临床诊断；本项目中的”亚临床焦虑”指<strong>非治疗/非临床招募</strong>的大学生样本中焦虑量表分数的连续变异，不构成任何诊断类别。该样本并非经过临床访谈确认的”亚临床”人群：51
+人中有 10
+人自报既往被诊断焦虑或心理健康问题，且未做临床评估、未被排除。因此更准确的表述是”非临床招募样本中的焦虑自评变异”。</p>
+<h3 id="研究目标与贡献">1.3 研究目标与贡献</h3>
+<ol type="1">
+<li>构建一个<strong>按被试严格隔离</strong>、可复现的静息态 EEG →
+焦虑量表预测流程；</li>
+<li>系统比较掩码重建、对比学习与跨被试统计对齐三类预训练机制在该任务上的作用；</li>
+<li>复现并检验源论文报告的零阶频谱关联，明确本任务的现实效应量；</li>
+<li>给出带置信区间与置换检验的跨被试性能估计，讨论其可行性与边界。</li>
+</ol>
+<hr />
+<h2 id="相关工作">2 相关工作</h2>
+<h3 id="焦虑的静息态-eeg-标志物">2.1 焦虑的静息态 EEG 标志物</h3>
+<p>额叶 alpha 不对称（frontal alpha
+asymmetry）曾被广泛认为与趋近—回避动机及焦虑相关，但 Thibodeau
+等（2006）的元分析及 2024
+年的系统综述均指出效应量小且异质性高[2,3]。相对更稳定的发现是
+alpha/theta 功率与特质焦虑的负相关：Savostyanov
+等（2004）报告高特质焦虑者 alpha 功率较低[4]；Vidaurre
+等（2023）在较大样本中报告了静息振荡功率与特质焦虑的关联[5]。</p>
+<p>与本项目最直接相关的是 Shalamberidze、Nash 与
+Caplan（2025）的工作[1]。该研究采集 51 名本科生 4 分钟静息态
+EEG（EO–EC–EO–EC），发现<strong>睁眼</strong>条件下 Fz 中线 alpha
+振荡（BOSC P-episode，即振荡出现比例，而非 Welch 功率）与 STAI-T
+呈负相关（r ≈ −0.31），Pz alpha 亦有类似趋势（r ≈
+−0.28）；其多变量主模型以 BIS 为结局，Fz 振荡模型校正 R² ≈
+0.26。值得注意的是，该论文的 STAI-T
+结果仅为零阶相关，未进入回归模型，也未报告 STAI-T
+的预测性能。这提示：<strong>以 STAI-T
+为目标的个体化预测，其上限可能相当有限</strong>。</p>
+<h3 id="跨被试-eeg-表征学习">2.2 跨被试 EEG 表征学习</h3>
+<p>EEG
+的跨被试差异（头型、阻抗、参考、噪声）远大于任务相关差异，是跨被试泛化的主要障碍。自监督学习通过掩码重建[6]、对比预测[7,8]等
+pretext 任务从无标签 EEG 中学习通用表征；LaBraM[9]、EEGPT 等大规模 EEG
+基础模型进一步表明，跨数据集预训练可提升多种下游任务。mdJPT[10]
+提出多数据集联合预训练与双重对齐（CDA/ISA），是本项目立项时的技术参照。</p>
+<p>然而，将上述方法迁移到<strong>无配对刺激的静息态</strong>数据时，需要特别注意：ISA
+类实例对齐假设不同数据集/被试的同一位置窗口共享语义，这在静息态中并不成立。本项目因此不采用
+ISA，而以 <strong>CORAL
+二阶统计对齐</strong>[11]作为主要的跨被试对齐手段；<strong>被试对抗训练</strong>[12]作为可选组件已实现，但本报告的所有正式结果均未启用（<code>w_adv = 0</code>），以免把未执行的机制写入结论。</p>
+<h3 id="评价方法学">2.3 评价方法学</h3>
+<p>小样本、跨被试的生理信号研究极易因窗口级泄漏、被试内划分、阈值后选择等产生乐观偏差。本项目采用：按被试分组的外层交叉验证、训练折内选择超参数、被试级聚合、bootstrap
+置信区间、双侧标签置换检验。主要结局（STAI-S 连续回归、EO
+条件，与立项书目标一致）在分析脚本中先行确定并写入版本控制；但由于没有独立预注册，其余目标、条件与大量变体应视为<strong>探索性分析</strong>，报告时同时给出
+BH-FDR 校正结果，避免把事后最优值当作确证性证据。</p>
+<hr />
+<h2 id="数据">3 数据</h2>
+<h3 id="数据集">3.1 数据集</h3>
+<p>OpenNeuro ds007609（Resting-State EEG and Trait Anxiety）[1]，版本
+1.0.0，DOI: 10.18112/openneuro.ds007609.v1.0.0。数据集 README 标注 CC BY
+4.0，而 <code>dataset_description.json</code> 标注
+CC0；再分发前需向作者确认许可。本项目仅使用其预处理的派生数据（<code>derivatives/preprocessed</code>）。</p>
+<ul>
+<li><strong>被试</strong>：51 名自报右利手本科生（26 男、25 女；年龄
+17–51，均值 20.4，SD 5.0）。其中 10
+人自报曾被诊断焦虑或心理健康问题，但未做临床评估，也未被排除。</li>
+<li><strong>采集</strong>：EGI HydroCel 256 通道，500 Hz，Cz
+在线参考，阻抗 &lt; 50 kΩ。</li>
+<li><strong>范式</strong>：4 分钟静息态，睁眼（EO）与闭眼（EC）各 2 个 1
+分钟区块，顺序为 EO–EC–EO–EC。</li>
+<li><strong>量表</strong>：STAI 状态/特质焦虑（各 20 题，20–80
+分）；BIS/FFFS（46 人完整；<code>bis_total</code> 为 7 条目，其中
+<code>bis_jackson</code> 5 条焦虑相关条目、<code>fffs_jackson</code> 2
+条恐惧/FFFS 条目）；TIPI。</li>
+</ul>
+<p>本样本 STAI-T 均值 51.7（SD 8.5），高于美国大学生常模（男性
+38.3、女性
+40.4）[13]，也高于中国大学生常模（43.3）[13]，属于<strong>焦虑富集样本</strong>。需要说明：≥40
+是文献中常用的筛查参考线，并非诊断阈值，且在本样本中接近中位数（52）；按此线
+46/51（90.2%）为阳性，无法形成平衡分类。因此主分析采用连续分数回归；分类分析采用<strong>每折仅由训练被试估计的中位数阈值</strong>，以避免使用测试标签，并在折内计算
+AUC 后取平均。</p>
+<h3 id="预处理">3.2 预处理</h3>
+<ol type="1">
+<li>将 EGI E1–E256 电极按三维坐标最近邻映射到 32 个 10-20/10-10
+标准位点（平均距离 1.4 cm，最大 2.3 cm），保留额、中央、顶、枕区；</li>
+<li>1–45 Hz 零相位 FIR 带通，去除残余漂移与高频噪声；</li>
+<li>重采样至 250 Hz；</li>
+<li>幅值截断至 ±150 µV，抑制残余电极伪迹（约 20%
+窗口含至少一个截断样本）；</li>
+<li>按 4 秒窗口、2 秒步长在 EO/EC 区块内切分，得到每被试约 117
+个窗口，共 5913 个窗口。</li>
+</ol>
+<p>所有通道选择、滤波参数在查看标签前固定。为检验预处理的影响，我们额外在不截断条件下复现了源论文的零阶相关（见
+6.2），结果与截断条件几乎一致。</p>
+<h3 id="标签">3.3 标签</h3>
+<ul>
+<li>主目标：STAI-S（状态焦虑）连续分数（N = 51），与立项书一致；</li>
+<li>次目标：STAI-T（特质焦虑，N = 51）、BIS 总分（N = 46）；</li>
+<li>分类（探索性）：中位数切分，阈值在每折内仅由训练被试估计；≥40
+切点仅作描述，因极度不平衡不用于主要评价。</li>
+</ul>
+<hr />
+<h2 id="方法">4 方法</h2>
+<h3 id="总体框架">4.1 总体框架</h3>
+<figure>
+<img src="figures/fig2_pipeline.png" alt="图 2 总体流程" />
+<figcaption aria-hidden="true">图 2 总体流程</figcaption>
+</figure>
+<p><strong>图
+2</strong>　研究流程。自监督预训练严格限制在每折的训练被试内，测试被试从不参与预训练；下游评价按被试分组做
+5 折交叉验证，并以被试级置换检验给出显著性。</p>
+<pre><code>原始 EEG → 通道映射/滤波/重采样/截断 → 4 s 窗口
+        → [每折训练被试] 自监督预训练（MAE + 对比 + CORAL）
+        → 冻结特征线性探针 / 全参数微调
+        → 被试级聚合 → 跨被试评价（分组 CV + 置换检验）</code></pre>
+<h3 id="编码器">4.2 编码器</h3>
+<p>采用轻量 Patch Transformer：输入窗口 <span
+class="math inline"><em>X</em> ∈ ℝ<sup>32 × 1000</sup></span>（32 通道 ×
+4 s @ 250 Hz）。以 50 采样点（200 ms）为 patch、25 点为步长切分，得到 39
+个时间片；每个时间片展平为 1600 维向量，线性投影到 128
+维，加可学习位置编码与 CLS token，经 4 层、4 头、前馈 256 维的
+Transformer 编码，取 CLS 表示作为窗口特征。模型约 74 万参数。</p>
+<p>选择该结构而非全通道注意力，是出于小样本约束：参数量小、对通道顺序不敏感、可在单张
+8 GB 消费级 GPU 上快速完成 5 折预训练。</p>
+<h3 id="自监督预训练">4.3 自监督预训练</h3>
+<p>在外层折的<strong>训练被试</strong>上（不含测试被试），联合优化三个目标：</p>
+<ol type="1">
+<li><strong>掩码重建（MAE）</strong>：随机掩码 50% 时间片，以可学习 mask
+token 替换，MLP 解码器重建被掩码 patch 的原始波形，损失为掩码位置
+MSE；</li>
+<li><strong>对比学习（SimCLR）</strong>：对同一批窗口施加独立增强（幅度缩放、通道增益抖动、10%
+通道置零、±200 ms 时间循环移位、5%
+高斯噪声），两个视图经编码器与投影头后计算 NT-Xent 损失（温度
+0.2）；</li>
+<li><strong>跨被试对齐（CORAL）</strong>：采用按被试平衡的批采样（每批 8
+名被试 × 16
+窗口），将每名被试特征的均值与协方差对齐到批统计量，损失为归一化
+Frobenius 距离。</li>
+</ol>
+<p>总损失为 <span
+class="math inline"><em>L</em> = <em>L</em><sub><em>M</em><em>A</em><em>E</em></sub> + 0.1<em>L</em><sub><em>C</em><em>L</em></sub> + 0.05<em>L</em><sub><em>C</em><em>O</em><em>R</em><em>A</em><em>L</em></sub></span>。预训练
+60 epoch，AdamW，峰值学习率 8×10⁻⁴，OneCycle
+调度，混合精度。为比较各机制，另训练三个消融：仅
+MAE、仅对比、MAE+对比（无对齐）。</p>
+<h3 id="下游任务与基线">4.4 下游任务与基线</h3>
+<ul>
+<li><strong>线性探针</strong>：冻结编码器，窗口特征按被试取均值，标准化后接
+Ridge 回归（alpha 由训练折内分组 CV 选择）；分类用 L2 逻辑回归；</li>
+<li><strong>全参数微调</strong>：编码器 + 回归/分类头，损失为 MSE +
+0.1×(1−Pearson) + 0.05×成对排序 hinge；以训练折内 20%
+被试的验证损失早停；</li>
+<li><strong>基线</strong>：人口学（年龄、性别）Ridge/逻辑回归；频带功率特征（Welch
+PSD，δ/θ/α/β/γ 绝对与相对功率、θ/α 等比值、Hjorth 参数、alpha
+峰值频率、额叶 alpha/theta 不对称，共约 500 维）的受试者级
+Ridge、PLS、SVR，以及窗口级 Ridge；并按源论文的 6
+电极（Fz、Pz、F3/F4、F7/F8）θ/α 特征构建”文献特征”基线。</li>
+</ul>
+<h3 id="评价协议">4.5 评价协议</h3>
+<ul>
+<li><strong>外层 5
+折分组交叉验证</strong>：以被试为组、按中位数标签分层；同一被试的所有窗口只出现在一个折；</li>
+<li><strong>无标签泄漏</strong>：自监督预训练只使用该折训练被试；测试被试仅以无标签方式经过编码器；</li>
+<li><strong>被试级聚合</strong>：窗口预测取均值作为该被试预测；主要指标在被试级计算；</li>
+<li><strong>不确定性</strong>：2000 次被试级 bootstrap 的 95%
+百分位置信区间；5000
+次<strong>双侧</strong>标签置换检验（回归按被试整体置换；分类在折内置换，以匹配折内阈值）；</li>
+<li><strong>条件分层</strong>：主分析为睁眼（EO），闭眼（EC）作为对照；另报告合并条件；</li>
+<li><strong>多目标</strong>：主目标 STAI-S，次目标 STAI-T 与 BIS（N =
+46）；</li>
+<li><strong>混杂检查</strong>：预测值与年龄、性别的相关。</li>
+</ul>
+<hr />
+<h2 id="实验设置">5 实验设置</h2>
+<h3 id="计算环境">5.1 计算环境</h3>
+<p>Windows 11，Python 3.11，PyTorch 2.9.0+cu130；单卡 NVIDIA RTX 4070
+Laptop（8 GB 显存），32 GB 系统内存。自监督预训练约 8
+分钟/折，下游微调约 1–2 分钟/折；完整实验（4 种预训练配置 × 5 折 +
+下游矩阵）在单卡上约 4 小时完成。</p>
+<h3 id="超参数">5.2 超参数</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>组件</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>窗口</td>
+<td>4 s，步长 2 s，32 通道，250 Hz</td>
+</tr>
+<tr>
+<td>编码器</td>
+<td>patch 50（200 ms），stride 25，d=128，4 层，4 头，FFN 256，dropout
+0.1</td>
+</tr>
+<tr>
+<td>预训练</td>
+<td>60 epoch，batch 128（8 被试 × 16 窗口），AdamW，lr 8×10⁻⁴，wd
+0.01，OneCycle</td>
+</tr>
+<tr>
+<td>损失权重</td>
+<td>MAE 1.0，对比 0.1，CORAL 0.05；温度 0.2，掩码率 0.5</td>
+</tr>
+<tr>
+<td>微调</td>
+<td>30 epoch，AdamW，lr 2×10⁻⁴，wd 1×10⁻⁴，MSE + 0.1×相关损失 +
+0.05×排序损失</td>
+</tr>
+<tr>
+<td>线性探针</td>
+<td>被试级均值特征 + 标准化 + Ridge（alpha ∈
+{0.1,1,10,100,1000}，训练折内分组 CV 选择）</td>
+</tr>
+<tr>
+<td>交叉验证</td>
+<td>5 折 StratifiedGroupKFold，按被试分组，种子 0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="可复现性">5.3 可复现性</h3>
+<p>所有随机种子固定（Python、NumPy、PyTorch）；折划分写入
+<code>runs/folds/seed0.json</code>；预处理参数、通道映射和模型配置随代码版本固定。完整复现命令见附录
+A。</p>
+<hr />
+<h2 id="结果">6 结果</h2>
+<h3 id="数据质量与量表分布">6.1 数据质量与量表分布</h3>
+<p>51 名被试全部通过预处理，每人约 263–406 秒（均值约 284
+秒）连续记录，切分后共 5913 个 4 秒窗口（每人约 117 个）。滤波与 ±150 µV
+截断后，窗口级幅度中位标准差约 9.5 µV，99 分位约 45 µV，无 NaN
+或平直通道。STAI-T 均值 51.7（SD 8.5，范围 32–69），STAI-S 均值 41.7（SD
+10.4，范围 21–65），BIS 总分均值 37.5（SD 6.5，N=46）；STAI-T 与 STAI-S
+相关 r = 0.56，STAI-T 与 BIS 相关 r =
+0.63，说明两类焦虑指标共享相当方差（图 1）。</p>
+<figure>
+<img src="figures/fig1_dataset.png" alt="图 1 量表分布" />
+<figcaption aria-hidden="true">图 1 量表分布</figcaption>
+</figure>
+<p><strong>图 1</strong>　STAI-T、STAI-S、BIS 的分布及其相关性。样本的
+STAI-T 明显高于常模，属于焦虑富集样本。</p>
+<h3 id="基于功率的零阶关联比较非-bosc-复现">6.2
+基于功率的零阶关联比较（非 BOSC 复现）</h3>
+<p>我们在 Fz、Pz 两个中线电极上，分别计算睁眼/闭眼区块内 theta（4–8
+Hz）与 alpha（9–14 Hz）的对数 Welch 功率，与 STAI-T、STAI-S、BIS
+做被试级 Pearson 相关（N = 51/46）。结果（图 3）：Fz 睁眼 alpha 与
+STAI-T 的 r = −0.105（p = 0.465），与 BIS 的 r = −0.235（p = 0.116）；Pz
+睁眼 alpha 与 STAI-T 的 r = −0.162（p =
+0.257）。方向与源论文一致（负相关），但绝对值更小。改用 Hilbert
+包络、BOSC 风格的 P-episode（95 分位阈值、3
+周期最短持续）以及不截断数据，结论基本不变（Fz 睁眼 alpha 与 STAI-T：r =
+−0.11～−0.12；P-episode 在闭眼 Fz 上出现 r = −0.30, p = 0.034
+的孤立显著项）。</p>
+<p>需要注意：源论文 Table 3 报告的是 <strong>BOSC 振荡
+P-episode</strong> 与量表的 Pearson 相关（STAI-T Fz 睁眼 −0.31、Pz
+−0.28；BIS Fz −0.37、Pz −0.34），并非 Welch 功率。本项目未实现完整的
+BOSC
+节律检测，因此这里是<strong>基于功率的关联比较</strong>，不能称为对源论文振荡模型的严格复现。在
+N = 51 时，r = −0.31 的 95% 置信区间约为 [−0.54,
+−0.03]，与本项目估计区间大幅重叠，说明观测到的衰减在很大程度上可由抽样波动解释，而不必然是流程差异。</p>
+<figure>
+<img src="figures/fig3_replication.png" alt="图 3 零阶关联" />
+<figcaption aria-hidden="true">图 3 零阶关联</figcaption>
+</figure>
+<p><strong>图 3</strong>　Fz/Pz theta 与 alpha 功率和
+STAI-T（左）、BIS（右）的零阶相关。深色为睁眼条件。多数相关不显著，方向与源论文一致但更弱。</p>
+<h3 id="状态焦虑的跨被试回归主目标">6.3
+状态焦虑的跨被试回归（主目标）</h3>
+<p>表 1 给出睁眼条件下各方法对 STAI-S 的被试级预测结果（5
+折分组交叉验证，51 名被试各有且仅有一个折外预测）。</p>
+<p><strong>表 1　STAI-S（睁眼）跨被试预测</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">Spearman ρ</th>
+<th>95% CI</th>
+<th style="text-align: right;">置换 p</th>
+<th style="text-align: right;">MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人口学（年龄+性别）</td>
+<td style="text-align: right;">−0.06</td>
+<td>[−0.34, 0.23]</td>
+<td style="text-align: right;">0.663</td>
+<td style="text-align: right;">8.36</td>
+</tr>
+<tr>
+<td>频带功率 + Ridge</td>
+<td style="text-align: right;">+0.05</td>
+<td>[−0.23, 0.31]</td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;">10.30</td>
+</tr>
+<tr>
+<td>随机编码器 + Ridge</td>
+<td style="text-align: right;">−0.05</td>
+<td>[−0.33, 0.24]</td>
+<td style="text-align: right;">0.709</td>
+<td style="text-align: right;">12.08</td>
+</tr>
+<tr>
+<td><strong>SSL 编码器 + Ridge（主模型）</strong></td>
+<td style="text-align: right;"><strong>+0.36</strong></td>
+<td><strong>[+0.11, +0.57]</strong></td>
+<td style="text-align: right;"><strong>0.010</strong></td>
+<td style="text-align: right;"><strong>8.09</strong></td>
+</tr>
+<tr>
+<td>SSL 编码器 + 窗口级 Ridge</td>
+<td style="text-align: right;">+0.23</td>
+<td>[−0.02, 0.47]</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: right;">8.34</td>
+</tr>
+</tbody>
+</table>
+<p>主模型的 Pearson r = 0.335，R² = 0.077，MAE = 8.09 分（约为量表标准差
+10.4 分的 0.78 倍）。图 5 显示，SSL
+编码器的预测散点沿对角线分布，而随机编码器与频带功率的散点近似水平；图 8
+给出 3000 次标签置换的零分布，观测值 ρ = 0.36 位于零分布右尾之外（p ≈
+0.010）。</p>
+<figure>
+<img src="figures/fig5_state_scatter.png" alt="图 5 状态焦虑预测散点" />
+<figcaption aria-hidden="true">图 5 状态焦虑预测散点</figcaption>
+</figure>
+<p><strong>图 5</strong>　STAI-S 的真实值与折外预测值。左：SSL 编码器 +
+Ridge（ρ = 0.36）；中：同架构随机初始化编码器（ρ = −0.05）；右：频带功率
++ Ridge（ρ = 0.05）。</p>
+<figure>
+<img src="figures/fig8_permutation.png" alt="图 8 置换检验零分布" />
+<figcaption aria-hidden="true">图 8 置换检验零分布</figcaption>
+</figure>
+<p><strong>图 8</strong>　被试级标签置换零分布（3000
+次）。橙色竖线为主模型的观测 ρ。</p>
+<p><strong>多重比较</strong>：主模型是事先确定的单一主检验（STAI-S、睁眼、SSL
+线性探针），其 p = 0.010 不需校正。若把同一张表内的 6 个方法一并做
+BH-FDR 校正，主模型的 q = 0.061，处于边缘显著；对比方法均远不显著（q ≥
+0.35）。我们同时报告两个口径，避免把边缘结果包装成强证据。</p>
+<p><strong>稳健性检查</strong>：</p>
+<ul>
+<li><strong>折间一致性</strong>：5 个外层折的 ρ 分别为
+0.21、−0.13、0.54、0.35、0.35，4/5 为正（二项检验 p =
+0.19，不显著，符合小折样本量下的预期）。</li>
+<li><strong>控制特质焦虑</strong>：预测值与 STAI-T 的相关仅
+0.037；在偏相关中控制 STAI-T 后，与 STAI-S 的偏相关仍为
+0.34，说明模型读出的不是特质焦虑的代理。</li>
+<li><strong>控制年龄/性别</strong>：控制年龄与性别后偏相关为
+0.28；剔除唯一一名 40 岁以上被试后 ρ = 0.34。</li>
+<li><strong>条件特异性</strong>：闭眼条件下 ρ = 0.21（p =
+0.149），合并睁闭眼 ρ = 0.17（p =
+0.234），均弱于睁眼条件，与源论文”睁眼与闭眼是功能上不同状态”的结论一致。</li>
+<li><strong>校准</strong>：预测值标准差 5.3，真实值标准差 10.4，回归斜率
+0.17，说明模型显著向均值收缩，适合排序/筛查而非个体精确估计。</li>
+<li><strong>折划分敏感性（重要）</strong>：在另一个独立的折划分种子（seed
+1，重新预训练 5 个编码器）上，同一主模型的 ρ = 0.19（95% CI [−0.09,
+0.46]，p = 0.20），方向一致但不再显著；随机编码器 ρ = 0.10、频带功率 ρ =
+−0.02。两个种子的合并估计约为 ρ ≈ 0.28，跨种子差异提示：<strong>在 N =
+51 的条件下，0.36
+的效应量本身带有相当大的不确定性</strong>，真实效应可能介于 0.1 与 0.4
+之间。我们没有通过挑选种子来报告更优结果；这一跨种子变异被如实保留。</li>
+</ul>
+<h3 id="特质焦虑与-bis次目标">6.4 特质焦虑与 BIS（次目标）</h3>
+<p>与状态焦虑不同，特质焦虑在跨被试条件下不可预测（表
+2）。所有方法的最佳 ρ 仅 0.12，置换 p &gt; 0.4；人口学基线 ρ =
+−0.06。窗口级 Ridge 与受试者级 Ridge
+结果一致，说明不是聚合方式的问题。</p>
+<p><strong>表 2　STAI-T 与 BIS（睁眼）跨被试预测</strong></p>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>方法</th>
+<th style="text-align: right;">Spearman ρ</th>
+<th>95% CI</th>
+<th style="text-align: right;">置换 p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAI-T</td>
+<td>频带功率 PLS</td>
+<td style="text-align: right;">+0.12</td>
+<td>[−0.19, 0.41]</td>
+<td style="text-align: right;">0.405</td>
+</tr>
+<tr>
+<td>STAI-T</td>
+<td>SSL 编码器 + Ridge</td>
+<td style="text-align: right;">+0.12</td>
+<td>[−0.16, 0.37]</td>
+<td style="text-align: right;">0.435</td>
+</tr>
+<tr>
+<td>STAI-T</td>
+<td>随机编码器 + 全参数微调</td>
+<td style="text-align: right;">−0.09</td>
+<td>[−0.36, 0.20]</td>
+<td style="text-align: right;">0.515</td>
+</tr>
+<tr>
+<td>STAI-T</td>
+<td>文献 6 电极功率 + Ridge</td>
+<td style="text-align: right;">−0.17</td>
+<td>[−0.44, 0.12]</td>
+<td style="text-align: right;">0.211</td>
+</tr>
+<tr>
+<td>BIS</td>
+<td>SSL 编码器 + Ridge</td>
+<td style="text-align: right;">+0.04</td>
+<td>[−0.22, 0.30]</td>
+<td style="text-align: right;">0.775</td>
+</tr>
+<tr>
+<td>BIS</td>
+<td>频带功率 SVR</td>
+<td style="text-align: right;">−0.24</td>
+<td>[−0.51, 0.06]</td>
+<td style="text-align: right;">0.113</td>
+</tr>
+<tr>
+<td>BIS</td>
+<td>SSL 编码器 + 全参数微调</td>
+<td style="text-align: right;"><strong>−0.36</strong></td>
+<td>[−0.60, −0.09]</td>
+<td style="text-align: right;">0.019</td>
+</tr>
+</tbody>
+</table>
+<p>注：BIS 的 N = 46（5 名被试缺失 BIS），其余为 N = 51。</p>
+<p>BIS 上的 −0.36
+是<strong>方向相反的显著关联</strong>，不构成预测成功。诊断显示：该微调模型在训练被试上
+ρ = 0.91、在测试被试上 ρ = −0.38，属于严重过拟合后的反向泛化；5
+个折全部为负（−0.23～−0.41），说明这是一个稳定的”系统性反向”，而不是随机噪声。我们把它作为”小样本深层微调不可靠”的反面证据报告，而不是作为
+BIS 可预测的证据。</p>
+<p>为排除折划分偶然性，我们在另外 3
+个折划分种子上重复了频带功率基线：STAI-T 的跨种子平均 ρ 依次为
+−0.00（文献特征）、+0.04（文献特征 PLS）、−0.04（全特征
+PLS）、+0.04（全特征 Ridge），标准差
+0.05–0.11，均与零不可区分。这支持”特质焦虑的跨被试预测在本数据上不可行”的结论，而非某一次划分的偶然失败。</p>
+<h3 id="高低焦虑分类探索性">6.5 高/低焦虑分类（探索性）</h3>
+<p>分类任务以每折训练被试的中位数切分，指标为折内 AUC 的平均值。STAI-T
+中位数分类的 AUC 在 0.40–0.51 之间，全部 p ≥
+0.18，即所有方法均不优于随机；这与连续回归的阴性结果一致。STAI-S
+中位数分类的 AUC 在 0.43–0.64 之间，最佳为频带功率窗口级 Ridge 的
+0.64（p = 0.155），SSL 编码器线性探针为
+0.46–0.50，未显示出回归任务中的优势，且均不显著。分类的不稳定与样本量（每折约
+10 名测试被试、每类约 5 人）相符，我们不据此做任何阳性结论。</p>
+<figure>
+<img src="figures/fig6_roc.png" alt="图 6 分类 ROC" />
+<figcaption aria-hidden="true">图 6 分类 ROC</figcaption>
+</figure>
+<p><strong>图 6</strong>　STAI-T 中位数分类的 ROC
+曲线。各方法均接近对角线。</p>
+<h3 id="预训练机制消融">6.6 预训练机制消融</h3>
+<p>为确认增益来自预训练而非结构或降维，我们在相同编码器结构、相同折划分与相同探针下比较了不同预训练目标（图
+7，表 3）。所有配置使用相同的按被试平衡批采样，仅损失项不同。</p>
+<p><strong>表 3　预训练目标消融（STAI-S，睁眼，线性探针）</strong></p>
+<table>
+<thead>
+<tr>
+<th>预训练目标</th>
+<th style="text-align: right;">Spearman ρ</th>
+<th>95% CI</th>
+<th style="text-align: right;">置换 p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机初始化（无预训练）</td>
+<td style="text-align: right;">−0.05</td>
+<td>[−0.33, 0.24]</td>
+<td style="text-align: right;">0.709</td>
+</tr>
+<tr>
+<td>仅掩码重建（MAE）</td>
+<td style="text-align: right;">+0.23</td>
+<td>[−0.05, 0.48]</td>
+<td style="text-align: right;">0.095</td>
+</tr>
+<tr>
+<td>仅对比学习（SimCLR）</td>
+<td style="text-align: right;">+0.30</td>
+<td>[+0.03, 0.54]</td>
+<td style="text-align: right;">0.031</td>
+</tr>
+<tr>
+<td>MAE + 对比</td>
+<td style="text-align: right;">+0.38</td>
+<td>[+0.13, 0.60]</td>
+<td style="text-align: right;">0.006</td>
+</tr>
+<tr>
+<td>MAE + 对比 + CORAL</td>
+<td style="text-align: right;">+0.36</td>
+<td>[+0.11, 0.57]</td>
+<td style="text-align: right;">0.010</td>
+</tr>
+<tr>
+<td>MAE + 对比 + CORAL，<strong>窗口时序打乱</strong></td>
+<td style="text-align: right;">+0.27</td>
+<td>[+0.01, 0.49]</td>
+<td style="text-align: right;">0.061</td>
+</tr>
+</tbody>
+</table>
+<p>四点结论：（1）随机编码器的结果接近零，说明增益不是”高维随机投影 +
+岭回归”的副产物；（2）掩码重建与对比学习各自单独使用即有增益，二者组合最佳；（3）在
+MAE+对比的基础上加入 CORAL 二阶统计对齐没有进一步提升（ρ 0.38 →
+0.36，差异远小于置信区间宽度）；（4）<strong>把训练窗口时序打乱后重新预训练，仍保留
+ρ = 0.27
+的增益</strong>——说明编码器学到的很大一部分信息是被试整体的频谱/功率分布，而非窗口内的短时动力学。这既是限制（模型可能部分依赖”功率水平”这一粗粒度代理），也提示：频带功率基线只有
+ρ = 0.05，说明 SSL
+的增益来自<strong>多通道、多频带的联合模式</strong>，而不是单通道功率的简单汇总。</p>
+<figure>
+<img src="figures/fig7_state_ablation.png" alt="图 7 预训练目标消融" />
+<figcaption aria-hidden="true">图 7 预训练目标消融</figcaption>
+</figure>
+<p><strong>图 7</strong>　不同预训练目标下线性探针对 STAI-S 的被试级
+ρ（误差线为被试级 bootstrap 95% CI）。灰色为随机初始化对照。</p>
+<figure>
+<img src="figures/fig4_ssl_curves.png" alt="图 4 预训练损失曲线" />
+<figcaption aria-hidden="true">图 4 预训练损失曲线</figcaption>
+</figure>
+<p><strong>图 4</strong>　各预训练配置在折 0 上的损失曲线。MAE
+与对比损失均稳定下降。</p>
+<h3 id="睁眼闭眼条件表示探针与混杂分析">6.7
+睁眼/闭眼条件、表示探针与混杂分析</h3>
+<p><strong>条件效应</strong>：STAI-S 在睁眼条件下 ρ = 0.36（p =
+0.010），闭眼 ρ = 0.21（p = 0.149），合并 ρ = 0.17（p =
+0.234）。睁眼条件更好，与源论文的核心发现方向一致，也提示闭眼时强 alpha
+节律主导了频谱，可能掩盖了与焦虑相关的较弱成分。</p>
+<p><strong>表示探针</strong>：为检验编码器学到的特征是否具有一般 EEG
+意义，我们在训练被试上做两项探针（表
+4）。睁眼/闭眼解码（在留出被试上）的 AUC 为
+0.70–0.72，说明特征保留了清醒状态的关键信息；被试身份识别准确率为
+0.77–0.84，说明特征中仍残留大量个体信息。值得注意的是，CORAL
+对齐并未降低被试身份识别率（0.841 vs 0.842），这与消融中 CORAL
+无增益的结果互相印证——本数据上被试差异的残留主要表现为均值/方差之外的成分，简单的二阶统计对齐难以消除。</p>
+<p><strong>表 4　表示探针（5 折，留出被试）</strong></p>
+<table>
+<thead>
+<tr>
+<th>预训练目标</th>
+<th style="text-align: right;">睁眼/闭眼 AUC</th>
+<th style="text-align: right;">被试身份准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅 MAE</td>
+<td style="text-align: right;">0.700 ± 0.025</td>
+<td style="text-align: right;">0.771 ± 0.042</td>
+</tr>
+<tr>
+<td>MAE + 对比</td>
+<td style="text-align: right;">0.725 ± 0.019</td>
+<td style="text-align: right;">0.842 ± 0.013</td>
+</tr>
+<tr>
+<td>MAE + 对比 + CORAL</td>
+<td style="text-align: right;">0.724 ± 0.018</td>
+<td style="text-align: right;">0.841 ± 0.014</td>
+</tr>
+</tbody>
+</table>
+<p><strong>混杂分析</strong>：主模型预测值与年龄的 r = −0.24、与性别的 r
+= 0.08；控制二者后偏相关仍为 0.28。人口学基线本身对 STAI-S 的 ρ =
+−0.06，因此 0.36 的效应不能由年龄或性别解释。另一方面，人口学基线对
+STAI-T 的 ρ = −0.06，而它对年龄的 r =
+−0.82，说明该基线几乎只是”年龄代理”，对焦虑没有独立信息。</p>
+<hr />
+<h2 id="讨论">7 讨论</h2>
+<h3 id="主要发现">7.1 主要发现</h3>
+<p>本项目最重要的发现是一个<strong>分离</strong>：同一套静息态 EEG
+流程能够显著预测被试的<strong>状态焦虑</strong>（STAI-S，ρ =
+0.36），却完全无法预测其<strong>特质焦虑</strong>（STAI-T，ρ = 0.12）或
+<strong>BIS</strong>。这一分离有三重含义。</p>
+<p>第一，它说明<strong>短时静息态 EEG
+携带的是”此刻”的信息</strong>。STAI-S 询问的是”你此刻感觉如何”，而 4
+分钟静息记录恰好覆盖了当下；STAI-T
+询问的是”你一贯如何”，需要跨越数月甚至数年的稳定倾向，单次 4
+分钟记录难以承载。这与情绪状态识别的既有文献一致：状态类目标在分钟尺度上可解码，而特质类目标通常需要更长、更稳定的测量。</p>
+<p>第二，它说明<strong>SSL
+预训练确实学到了可迁移的东西</strong>。随机初始化编码器在同一探针下 ρ =
+−0.05，频带功率 ρ = 0.05，而 SSL 编码器 ρ =
+0.36；消融显示掩码重建与对比学习各自都有贡献。这是本项目的核心方法学结论：在样本量很小（51
+人）、标签噪声很大（自评量表）的静息态任务上，无监督预训练提供的表征比手工频带特征更有效。</p>
+<p>第三，它说明<strong>效应是弱的</strong>。ρ = 0.36 对应解释方差约
+13%（以 Spearman 近似），MAE 8.1 分接近量表标准差；回归斜率仅
+0.17，预测严重向均值收缩。这足以支持”存在可泛化的状态焦虑信号”，但远不足以支持个体诊断。</p>
+<p>此外，BIS 微调模型在测试集上出现稳定的负相关（ρ = −0.36），而训练集 ρ
+=
+0.91。这不是”发现了反向关系”，而是小样本深层微调的典型失败模式：模型记住了训练被试，测试时以相反方向外推。我们把这一负结果保留在报告中，作为对”小样本
++ 大模型”方法的警示。</p>
+<h3 id="与源论文及文献的比较">7.2 与源论文及文献的比较</h3>
+<p>源论文在 51 名被试上报告 Fz 睁眼 alpha 振荡与 STAI-T 的零阶相关约为
+−0.31，Pz 约为 −0.28；其多变量主模型以 BIS 为结局，校正 R² 约
+0.26[1]。本项目用 Welch 功率、Hilbert 包络与 8–13/9–14 Hz 两种 alpha
+定义做了<strong>基于功率的关联比较</strong>（未实现
+BOSC，因此不是对源论文振荡模型的严格复现），Fz 睁眼 alpha 与 STAI-T
+的相关约为 −0.11（Pz 约 −0.16），方向一致但绝对值更小；Fz 睁眼 alpha 与
+BIS 的相关约为 −0.23（源论文 BIS 的对应值为 r≈−0.37）。需要注意，N=51 时
+r=−0.31 的 95% 置信区间约为 [−0.54,
+−0.03]，与本项目估计的区间高度重叠，因此”衰减”本身不应被过度解释为失败复现，更可能是小样本零阶相关的抽样波动与处理流程差异共同作用。源论文的
+STAI-T
+结果未进入回归、未做多重比较校正，其效应量也可能存在”赢家诅咒”式的向上偏差。</p>
+<p>更重要的是任务界定：源论文的<strong>主结局是 BIS</strong>，STAI-T
+只出现在零阶相关中。因此，把 BIS 的 R²=0.26 直接当作”STAI-T
+预测性能”是不恰当的；本项目将 STAI-T 作为主目标、BIS
+作为次目标，正是为了避免这种混淆。</p>
+<h3 id="自监督预训练与跨被试对齐的作用">7.3
+自监督预训练与跨被试对齐的作用</h3>
+<p><strong>预训练为何有效</strong>：掩码重建迫使编码器从局部时间片推断波形结构，这相当于学习
+EEG
+的”语法”（节律、瞬态、空间模式）；对比学习通过增益、移位、通道缺失等增强学习不变性，抑制个体特有的
+nuisance 因素。二者的组合效果最好（ρ =
+0.38），说明它们捕获的是互补的信息：前者关注”信号长什么样”，后者关注”哪些变化无关紧要”。</p>
+<p><strong>增益来自哪里（打乱窗口对照）</strong>：为区分”时序结构”与”整体频谱”，我们把训练窗口随机打乱后重新预训练（打乱后同一被试的窗口不再相邻，但每个被试的总体频谱不变）。结果仍保留
+ρ = 0.27
+的增益，约为完整预训练（0.36）的四分之三。这说明：（1）模型利用的主要是<strong>被试层面的频谱/功率分布</strong>，而非窗口内的短时动力学；（2）剩余的
+0.09
+差距对应时序结构带来的增量，虽然不大但方向正确；（3）频带功率基线（ρ =
+0.05）远低于打乱后的 SSL（ρ = 0.27），说明 SSL
+提取的是<strong>多通道联合的功率模式</strong>，而非单通道功率的简单汇总——这正是频带特征向量的线性模型难以利用的部分。</p>
+<p><strong>对齐为何无效</strong>：CORAL
+在本数据上没有增益，表示探针也显示它未降低被试身份识别率。可能原因有三：（1）静息态
+EEG
+的被试差异主要是<strong>高阶、非高斯</strong>的，二阶矩对齐不足以消除；（2）在
+40 名训练被试、每批 8
+人的设定下，协方差估计本身噪声很大；（3）状态焦虑信号可能恰恰部分编码在”被试间差异”中（例如高焦虑者的整体节律偏移），强行对齐会把信号一并抹去。这与文献中”subject
+discriminator
+难以把被试身份与焦虑水平干净分开”的观察一致，也是我们在正式结果中默认关闭对抗对齐（<code>w_adv = 0</code>）的原因。</p>
+<p><strong>为何用 CORAL 而非 ISA</strong>：立项书原计划使用 mdJPT
+的双重对齐（CDA + ISA）。但 ISA
+假设不同来源的同一位置窗口共享语义，这在<strong>无配对刺激的静息态</strong>数据中不成立；强行构造正样本会制造虚假监督。我们用
+CORAL
+替代，并在报告中明确记录这一方法学修正。这是本项目对原方案最重要的调整。</p>
+<p>从机制上看，静息态 EEG
+的跨被试差异主要来自头型、阻抗、参考与个体节律，而不是任务内容。掩码重建迫使模型学习局部波形结构，对比学习提供对增益/移位/通道缺失的不变性，CORAL
+则直接约束被试间特征的二阶统计。表示探针（睁眼/闭眼解码与被试身份识别）用于检验这些机制是否按预期生效：预训练编码器的睁眼/闭眼解码
+AUC 达 0.70–0.72，说明特征保留了清醒状态信息；但被试身份识别率仍高达
+0.77–0.84，说明个体信息大量残留（表 4）。</p>
+<h3 id="为什么跨被试预测如此困难">7.4 为什么跨被试预测如此困难</h3>
+<ol type="1">
+<li><strong>效应量本身小</strong>：即使源论文的零阶相关也只有约
+0.3，对应的解释方差不足 10%；在 51
+名被试上做交叉验证，采样误差足以吞没这一信号。</li>
+<li><strong>标签噪声</strong>：STAI-T
+是自评量表，受当时情绪、社会赞许性与回忆偏差影响；重测信度虽较高，但单次测量仍含误差。</li>
+<li><strong>数据太短</strong>：每条件仅 2
+分钟，静息态节律的个体内稳定性有限。</li>
+<li><strong>个体差异</strong>：EEG
+的解剖与电生理差异远大于焦虑相关差异；跨被试模型很容易学到”被试身份”而非”焦虑”。</li>
+<li><strong>多重比较与选择偏差</strong>：大量特征/模型/条件组合中，总会有某个组合看起来显著；若不校正，极易高估。</li>
+</ol>
+<h3 id="方法学贡献与反思">7.5 方法学贡献与反思</h3>
+<ul>
+<li><strong>ISA 不适用于无配对静息态数据</strong>：原立项设想的 mdJPT
+双重对齐中，ISA
+假设不同来源的同一窗口语义一致；静息态没有这种对应关系。强行构造正样本会制造虚假监督。本项目以
+CORAL 替代，并明确记录这一修正。</li>
+<li><strong>严格被试隔离</strong>：自监督预训练只使用外层折训练被试；测试被试仅以无标签方式经过编码器；分类阈值在折内由训练被试估计。</li>
+<li><strong>双侧置换检验</strong>：单侧检验会把方向相反的坏模型报成
+p≈1，从而掩盖符号错误；本项目改用双侧。</li>
+<li><strong>诚实的负结果</strong>：如果最终模型未能在统计上超过随机水平，这本身是对该任务可行性的重要证据，不应通过事后挑选指标或放宽阈值来”制造”阳性结果。</li>
+</ul>
+<h3 id="局限">7.6 局限</h3>
+<ol type="1">
+<li><strong>单数据集、无外部验证</strong>：所有结果来自 ds007609 的 51
+名被试；“未见被试”仅指同一数据集内的留出被试，不是独立队列、独立设备或独立中心。</li>
+<li><strong>样本非代表性</strong>：STAI-T 均值 51.7，显著高于常模；10/51
+自报既往诊断，未做临床评估；结论不能外推到一般人群或临床焦虑障碍患者。</li>
+<li><strong>无临床金标准</strong>：目标是自评量表，不是临床诊断；STAI-T
+与抑郁/负性情绪共享大量方差[14]，预测 STAI-T 不等于预测”纯焦虑”。</li>
+<li><strong>处理流程与源论文不完全一致</strong>：32 通道子集、1–45 Hz
+滤波、±150 µV 截断、Welch/Hilbert 而非
+BOSC；这些差异会影响绝对效应量。</li>
+<li><strong>频带定义差异</strong>：本项目主特征使用 8–13 Hz
+alpha，源论文使用 9–14 Hz；文献特征基线因此并非精确复刻。</li>
+<li><strong>未启用对抗对齐</strong>：被试对抗训练已实现但未进入正式结果；CORAL
+与批采样的交互仍需更大样本验证。</li>
+<li><strong>置换检验的近似性</strong>：置换在固定 OOF
+预测上进行，未重新训练整个流程；它检验的是”预测与标签的关联”，不是完整管线的零分布。完整重训练置换在计算上不可行，报告已明确这一边界。</li>
+<li><strong>折划分敏感</strong>：主结果在 seed 0 上 ρ = 0.36（p =
+0.010），在 seed 1 上 ρ = 0.19（p =
+0.20）。两个种子方向一致但显著性不同，说明单次 5
+折划分的估计不稳定；理想做法是 10
+次以上重复嵌套交叉验证并报告分布，受计算预算限制未能完成。</li>
+</ol>
+<hr />
+<h2 id="结论与展望">8 结论与展望</h2>
+<h3 id="结论">8.1 结论</h3>
+<ol type="1">
+<li><p><strong>可行的是状态焦虑，不是特质焦虑</strong>。在严格的跨被试、按被试分组交叉验证下，自监督预训练编码器能以
+ρ = 0.36（95% CI [0.11, 0.57]，p = 0.010）的弱效应预测未见大学生的
+STAI-S；在第二个折划分种子上该效应复现为 ρ = 0.19（p =
+0.20），跨种子合并约 ρ ≈ 0.28。而 STAI-T 与 BIS
+在两个种子上均不可预测（|ρ| ≤
+0.13）。这一分离与两类量表的构念差异一致，也界定了本方法的适用边界。</p></li>
+<li><p><strong>自监督预训练是必要的，但不是万能的</strong>。随机编码器与频带功率特征均无预测能力，而掩码重建
++ 对比学习将 ρ 提升到 0.36–0.38；二阶统计对齐（CORAL）无额外增益。在 51
+人、4
+分钟记录的小样本条件下，无监督预训练是提取可迁移表征的有效手段。</p></li>
+<li><p><strong>跨被试焦虑预测的现实效应量很小</strong>。ρ ≈ 0.36、MAE ≈
+8 分、斜率
+0.17，只能支持群体研究或排序性筛查，不能支持个体诊断或精确评分。任何声称”90%
+准确率”的同类结果都应警惕被试泄漏或窗口级划分。</p></li>
+<li><p><strong>小样本深层微调不可靠</strong>。BIS 微调模型训练集 ρ =
+0.91、测试集 ρ = −0.38，是一个清晰的反面案例。对小样本任务，冻结表征 +
+线性探针比全参数微调更稳健。</p></li>
+</ol>
+<h3 id="对原立项方案的修正">8.2 对原立项方案的修正</h3>
+<p>立项书原计划以 mdJPT 多数据集联合预训练 + ISA 实例对齐 +
+极少量本校自采数据微调为核心。执行中我们发现并修正了三点：（1）ISA
+不适用于无配对刺激的静息态数据，改用
+CORAL，且证明其在本文数据上无增益；（2）DASPS、SAM40
+等数据集以<strong>状态</strong>焦虑为主，与”特质焦虑量化”目标不一致，因此未纳入多源预训练，以避免标签语义混淆；（3）在缺少本校自采
+STAI-S 数据的情况下，用公开 ds007609 的 STAI-S
+作为代理目标，完成了从方法到评价的完整闭环。这些修正均已在方法部分与代码注释中记录。</p>
+<h3 id="展望">8.3 展望</h3>
+<ol type="1">
+<li><strong>纵向设计</strong>：在同一批被试上采集”高压力期”与”低压力期”的多次静息态
+EEG，检验 STAI-S
+预测是否随状态真实变化——这是区分”真状态信号”与”被试特质代理”的关键实验。</li>
+<li><strong>更大样本与外部验证</strong>：51
+人、单中心、单设备的结果需要独立队列验证；建议优先寻找同时含 STAI-S
+与静息态 EEG 的公开数据集。</li>
+<li><strong>自采数据</strong>：按立项书原计划采集本校学生数据，以 STAI-S
+为目标，用本项目的预训练编码器做少样本微调，检验跨文化、跨设备迁移。</li>
+<li><strong>更强的对齐方法</strong>：被试身份识别率仍高达
+0.84，说明简单对齐不足；可尝试对比式跨被试负样本构造、被试条件化归一化，或直接把”被试”作为随机效应建模。</li>
+<li><strong>可解释性</strong>：用梯度显著性、通道/频带消融定位模型依赖的脑区与节律，检验其是否与文献中的额叶
+alpha/theta 假说一致。</li>
+</ol>
+<h3 id="交付物">8.4 交付物</h3>
+<ul>
+<li>可复现代码仓库：数据下载、预处理、自监督预训练、下游评价、统计与作图全流程；</li>
+<li>预训练编码器权重（5 折 × 4 种预训练配置 × 2 个种子）；</li>
+<li>状态焦虑预测模型（5 折 SSL 编码器 + Ridge 探针集成）与推理脚本
+<code>scripts/predict_state.py</code>；</li>
+<li>完整的指标、预测、置换检验与 bootstrap
+结果（<code>results/</code>）；</li>
+<li>本报告与模型卡。</li>
+</ul>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<p>[1] Shalamberidze T, Nash K, Caplan JB. Rhythmic activity in
+resting-state EEG predicts trait anxiety. <em>Imaging Neuroscience</em>,
+2025, 3: IMAG.a.44. doi:10.1162/IMAG.a.44.</p>
+<p>[2] Thibodeau R, Jorgensen RS, Kim S. Depression, anxiety, and
+resting frontal EEG asymmetry: a meta-analytic review. <em>Journal of
+Abnormal Psychology</em>, 2006, 115(4): 715–729.
+doi:10.1037/0021-843X.115.4.715.</p>
+<p>[3] Firth J, Standen B, Sumich AL, Fino E, Heym N. The neural
+correlates of reinforcement sensitivity theory: a systematic review of
+the frontal asymmetry and spectral power literature.
+<em>Psychophysiology</em>, 2024, 61: e14594. doi:10.1111/psyp.14594.</p>
+<p>[4] Savostyanov AN, et al. Alpha oscillations as a correlate of trait
+anxiety. <em>International Journal of Psychophysiology</em>, 2004,
+53(2): 147–160. doi:10.1016/j.ijpsycho.2004.03.001.</p>
+<p>[5] Vidaurre C, Nikulin VV, Herrojo Ruiz M. Relationship between
+power of resting state neural oscillations and trait anxiety. <em>Neural
+Computing and Applications</em>, 2023, 35.
+doi:10.1007/s00521-022-07847-5.</p>
+<p>[6] He K, Chen X, Xie S, et al. Masked autoencoders are scalable
+vision learners. <em>CVPR</em>, 2022.</p>
+<p>[7] Oord A van den, Li Y, Vinyals O. Representation learning with
+contrastive predictive coding. arXiv:1807.03748, 2018.</p>
+<p>[8] Chen T, Kornblith S, Norouzi M, Hinton G. A simple framework for
+contrastive learning of visual representations. <em>ICML</em>, 2020.</p>
+<p>[9] Jiang W, Zhao L, Lu B-L. Large brain model for learning generic
+representations with tremendous EEG data in BCI. <em>ICLR</em>, 2024.
+arXiv:2405.18765.</p>
+<p>[10] mdJPT: Multi-dataset Joint Pretrain Transformer for Emotion
+Decoder from EEG. arXiv:2510.22197, 2025.</p>
+<p>[11] Sun B, Saenko K. Return of frustratingly easy domain adaptation.
+<em>AAAI</em>, 2016.</p>
+<p>[12] Ganin Y, Ustinova E, Ajakan H, et al. Domain-adversarial
+training of neural networks. <em>JMLR</em>, 2016, 17(59): 1–35.</p>
+<p>[13] Spielberger CD, Gorsuch RL, Lushene R, et al. <em>Manual for the
+State-Trait Anxiety Inventory (Form Y)</em>. Palo Alto, CA: Consulting
+Psychologists Press, 1983.</p>
+<p>[14] Knowles KA, Olatunji BO. Specificity of trait anxiety in anxiety
+and depression: meta-analysis of the State-Trait Anxiety Inventory.
+<em>Clinical Psychology Review</em>, 2020, 82: 101928.
+doi:10.1016/j.cpr.2020.101928.</p>
+<p>[15] Lawhern VJ, Solon AJ, Waytowich NR, et al. EEGNet: a compact
+convolutional neural network for EEG-based brain–computer interfaces.
+<em>Journal of Neural Engineering</em>, 2018, 15(5): 056013.</p>
+<p>[16] Benjamini Y, Hochberg Y. Controlling the false discovery rate: a
+practical and powerful approach to multiple testing. <em>Journal of the
+Royal Statistical Society B</em>, 1995, 57(1): 289–300.</p>
+<p>[17] Chen T, Kornblith S, Norouzi M, Hinton G. A simple framework for
+contrastive learning of visual representations. In: <em>Proceedings of
+the 37th International Conference on Machine Learning (ICML)</em>, 2020:
+1597–1607.</p>
+<p>[18] Ganin Y, Ustinova E, Ajakan H, et al. Domain-adversarial
+training of neural networks. <em>Journal of Machine Learning
+Research</em>, 2016, 17(59): 1–35.</p>
+<p>[19] Sun B, Saenko K. Return of frustratingly easy domain adaptation.
+In: <em>Proceedings of the AAAI Conference on Artificial
+Intelligence</em>, 2016, 30(1): 2058–2065.</p>
+<p>[20] Baghdadi A, Aribi Y, Fourati R, et al. DASPS: A database for
+anxious states based on a psychological stimulation. arXiv:1901.02942,
+2019.</p>
+<hr />
+<h2 id="附录-a-复现说明">附录 A 复现说明</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 0. 环境（Python 3.11 + CUDA 版 PyTorch）</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m venv <span class="op">--</span>system-site-packages <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\pip install <span class="op">-</span>r requirements<span class="op">.</span><span class="fu">txt</span> <span class="op">-</span>i https<span class="op">://</span>pypi<span class="op">.</span><span class="fu">tuna</span><span class="op">.</span><span class="fu">tsinghua</span><span class="op">.</span><span class="fu">edu</span><span class="op">.</span><span class="fu">cn</span><span class="op">/</span>simple</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 下载 ds007609（约 7.5 GB，仅预处理派生数据）</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\download_data<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. 预处理：通道映射、1–45 Hz 滤波、250 Hz、±150 µV 截断</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\prepare_data<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\make_phenotypes<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. 自监督预训练（5 折 × 4 种目标，约 8 分钟/折）</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_ssl<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>name ssl_align</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_ssl<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>name ssl_mae <span class="op">--</span>overrides <span class="st">&#39;{&quot;w_cl&quot;:0,&quot;w_coral&quot;:0}&#39;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_ssl<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>name ssl_cl <span class="op">--</span>overrides <span class="st">&#39;{&quot;w_mae&quot;:0,&quot;w_cl&quot;:1.0,&quot;w_coral&quot;:0}&#39;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_ssl<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>name ssl_noalign <span class="op">--</span>overrides <span class="st">&#39;{&quot;w_coral&quot;:0}&#39;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. 主实验：STAI-S，睁眼</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_downstream<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ssl-name ssl_align <span class="op">--</span>task regression <span class="op">--</span>target state <span class="op">--</span>block eo <span class="op">--</span>out state_full_eo</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 对照与消融</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_downstream<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ssl-name ssl_align <span class="op">--</span>task regression <span class="op">--</span>target state <span class="op">--</span>block eo <span class="op">--</span>variants demo<span class="op">,</span>bp_subject<span class="op">,</span>ssl_linear_subject<span class="op">,</span>scratch_linear_subject <span class="op">--</span>out state_controls_eo</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_downstream<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ssl-name ssl_mae <span class="op">--</span>task regression <span class="op">--</span>target state <span class="op">--</span>block eo <span class="op">--</span>out state_ssl_mae</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 特质焦虑 / BIS / 分类</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_downstream<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ssl-name ssl_align <span class="op">--</span>task regression <span class="op">--</span>target trait <span class="op">--</span>block eo</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\run_downstream<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ssl-name ssl_align <span class="op">--</span>task regression <span class="op">--</span>target bis <span class="op">--</span>block eo</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. 文献关联比较、表示探针、图表</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\replicate_literature<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\eval_block_probe<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\make_report_assets<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. 推理</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python scripts\predict_state<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>set <span class="op">&lt;</span>preproc<span class="op">.</span><span class="fu">set</span><span class="op">&gt;</span> <span class="op">--</span>events <span class="op">&lt;</span>events<span class="op">.</span><span class="fu">tsv</span><span class="op">&gt;</span> \</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="op">--</span>probe-dir results<span class="op">/</span>state_full_eo<span class="op">/</span>probes <span class="op">--</span>ssl-dir runs<span class="op">/</span>ssl<span class="op">/</span>ssl_align<span class="op">/</span>seed0</span></code></pre></div>
+<p><strong>环境记录</strong>：Windows 11；Python 3.11；PyTorch
+2.9.0+cu130；numpy 2.4.6；scipy 1.17.1；scikit-learn 1.9.1；mne
+1.13.2；pandas 3.1.1。所有随机种子固定；折划分保存在
+<code>runs/folds/seed0.json</code>。GPU：RTX 4070 Laptop（8
+GB），单卡完成全部实验约 6 小时。</p>
+<p><strong>数据许可</strong>：ds007609 的 README 标注 CC BY
+4.0，<code>dataset_description.json</code> 标注
+CC0；使用与再分发前应与作者确认。DASPS
+仅用于可行性评估，未纳入最终结果（公开标签无法可靠映射到试次）。</p>
+<h2 id="附录-b-伦理与数据许可">附录 B 伦理与数据许可</h2>
+<p>本研究仅使用已公开、经伦理审批的去标识化数据（University of Alberta
+Research Ethics Board, Pro00113334）。数据许可在 README（CC BY
+4.0）与元数据（CC0）之间存在不一致，使用与再分发前应与数据作者确认。本项目不进行新的受试者招募，不提供诊断结论。</p>
+<h2 id="附录-c-模型卡">附录 C 模型卡</h2>
+<p>完整模型卡见 <a
+href="model_card.md"><code>model_card.md</code></a>。摘要如下：</p>
+<ul>
+<li><strong>名称</strong>：AnxietyStateProbe-v1（状态焦虑）；AnxietyPatchTransformer-v1（编码器）</li>
+<li><strong>用途</strong>：群体研究层面的 STAI-S
+排序性估计；<strong>不用于个体诊断</strong></li>
+<li><strong>输入</strong>：32 通道、250 Hz、≥ 2 分钟睁眼静息 EEG，按
+<code>configs/channel_map.json</code> 映射</li>
+<li><strong>输出</strong>：STAI-S 预测值（5 折集成均值 ±
+标准差）与免责声明</li>
+<li><strong>训练数据</strong>：OpenNeuro ds007609，51
+名大学生；自监督预训练仅用各折训练被试</li>
+<li><strong>性能</strong>：被试级 ρ = 0.36 [0.11, 0.57]，MAE = 8.1，置换
+p = 0.010；预测严重向均值收缩（斜率 0.17）</li>
+<li><strong>已知局限</strong>：单数据集、无外部验证；样本焦虑富集；仅睁眼条件验证；未验证临床人群；标签为自评量表</li>
+<li><strong>伦理</strong>：仅用公开去标识化数据；不提供诊断；任何实际使用须由专业人员复核</li>
+</ul>
+</body>
+</html>

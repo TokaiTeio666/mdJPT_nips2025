@@ -1,0 +1,17 @@
+# Data and large artifacts are never committed.
+data/
+runs/
+logs/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+results/*/models/
+results/*/probes/
+*.pt
+*.joblib
+
+# The repository root ignores *.png/*.pdf (upstream mdJPT convention) but the
+# report figures are deliverables and must be tracked.
+!report/figures/*.png
+!report/figures/*.pdf
