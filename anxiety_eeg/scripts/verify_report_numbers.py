@@ -62,6 +62,13 @@ CORR_CHECKS = [
     (("classification_corrected", "balanced_accuracy_sd"), 0.017),
 ]
 
+# results/handoff_baseline/metrics.json -> variants["both, alpha 8-13, abs"]
+HANDOFF_CHECKS = [
+    ("spearman", 0.211),
+    ("mae", 8.240),
+    ("mse", 109.6),
+]
+
 TOL = 0.006
 
 
@@ -117,7 +124,19 @@ def main() -> int:
         print(f"MISSING {p}")
         bad += 1
 
-    total = len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS) + len(CORR_CHECKS)
+    p = ROOT / "results" / "handoff_baseline" / "metrics.json"
+    if p.exists():
+        h = json.loads(p.read_text(encoding="utf-8"))
+        for key, expect in HANDOFF_CHECKS:
+            got = h["variants"]["both, alpha 8-13, abs"][key]
+            if abs(float(got) - expect) > TOL:
+                print(f"MISMATCH handoff baseline {key}: got {got:.3f}, report says {expect:.3f}")
+                bad += 1
+    else:
+        print(f"MISSING {p}")
+        bad += 1
+
+    total = len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS) + len(CORR_CHECKS) + len(HANDOFF_CHECKS)
     print(f"{total - bad}/{total} report numbers verified")
     return 1 if bad else 0
 
