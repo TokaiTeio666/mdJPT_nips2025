@@ -71,6 +71,16 @@ HANDOFF_CHECKS = [
 
 TOL = 0.006
 
+# results/multiclass/summary.json -> top-level key (primary multiclass task)
+MULTICLASS_CHECKS = [
+    ("macro_auc_mean", 0.605),
+    ("macro_auc_sd", 0.048),
+    ("balanced_accuracy_mean", 0.401),
+    ("balanced_accuracy_sd", 0.060),
+    ("cohen_kappa_mean", 0.104),
+    ("ordinal_mae_mean", 0.741),
+]
+
 
 def main() -> int:
     bad = 0
@@ -136,7 +146,27 @@ def main() -> int:
         print(f"MISSING {p}")
         bad += 1
 
-    total = len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS) + len(CORR_CHECKS) + len(HANDOFF_CHECKS)
+    p = ROOT / "results" / "multiclass" / "summary.json"
+    if p.exists():
+        s = json.loads(p.read_text(encoding="utf-8"))
+        for key, expect in MULTICLASS_CHECKS:
+            got = float(s[key])
+            if abs(got - expect) > TOL:
+                print(f"MISMATCH multiclass {key}: got {got:.3f}, report says {expect:.3f}")
+                bad += 1
+        # per-seed macro-AUC values quoted in table 3a
+        per_seed = s["per_seed"]
+        for seed, expect in enumerate([0.645, 0.643, 0.561, 0.546, 0.629]):
+            got = float(per_seed[seed]["macro_auc"])
+            if abs(got - expect) > TOL:
+                print(f"MISMATCH multiclass seed{seed} macro_auc: got {got:.3f}, report says {expect:.3f}")
+                bad += 1
+    else:
+        print(f"MISSING {p}")
+        bad += 1
+
+    total = (len(CHECKS) + len(REG_CHECKS) + len(CLS_CHECKS) + len(CORR_CHECKS)
+             + len(HANDOFF_CHECKS) + len(MULTICLASS_CHECKS) + 5)
     print(f"{total - bad}/{total} report numbers verified")
     return 1 if bad else 0
 

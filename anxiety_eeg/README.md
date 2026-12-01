@@ -2,8 +2,11 @@
 
 本项目是大学生创新创业训练计划（大创）结题工作的可复现实验代码，研究问题是：
 
-> 仅使用静息态脑电（EEG），能否在**未见被试**上量化大学生的亚临床焦虑水平（STAI 量表分数），
+> 仅使用静息态脑电（EEG），能否在**未见被试**上判断大学生的亚临床焦虑等级（STAI-S 低/中/高，**三分类**），
 > 以及自监督预训练与跨被试表征对齐能带来多少增益？
+
+> **任务变更**：本项目最初按立项书做 STAI-S 连续回归，但发现回归单次估计方差极大（两个折划分种子上 ρ 分别为 0.384 与 0.165）。
+> 因此**主任务改为 STAI-S 三分类（低/中/高）**，回归与二分类保留为历史/参照结果。
 
 ## 数据
 
@@ -45,10 +48,12 @@ python -m venv --system-site-packages .venv
 .\.venv\Scripts\python scripts\run_ssl.py --name ssl_align
 .\.venv\Scripts\python scripts\run_ssl.py --name ssl_noalign --overrides '{"w_coral":0}'
 
-# 5. 下游回归/分类与基线（主分析：状态焦虑，睁眼条件）
-.\.venv\Scripts\python scripts\run_downstream.py --ssl-name ssl_noalign --task regression --target state --block eo --out state_noalign_eo
+# 5. 主任务：STAI-S 三分类（非周期特征 → PCA → 有序逻辑回归，5 个折划分种子）+ 图
+.\.venv\Scripts\python scripts\run_multiclass.py
+.\.venv\Scripts\python scripts\make_multiclass_assets.py
 
-# 6. 改进套件：缓存 SSL 特征、嵌套调参、非周期特征分类
+# 6. 历史参照：连续回归与二分类、基线（状态焦虑，睁眼条件）
+.\.venv\Scripts\python scripts\run_downstream.py --ssl-name ssl_noalign --task regression --target state --block eo --out state_noalign_eo
 .\.venv\Scripts\python scripts\cache_ssl_features.py --runs ssl_align,ssl_noalign,ssl_mae,ssl_cl --seeds 0 --blocks eo,ec,all
 .\.venv\Scripts\python scripts\run_improved.py
 
@@ -65,19 +70,23 @@ python -m venv --system-site-packages .venv
 .\.venv\Scripts\python -m pytest tests -q
 ```
 
-## 主要结果（STAI-S，睁眼，5 折按被试分组交叉验证，N=51）
+## 主要结果（STAI-S 三分类，睁眼，5 个折划分种子，N=51）
 
-| 方法 | 被试级 Spearman ρ | 95% CI | 置换 p | MAE | MSE |
-|---|---:|---|---:|---:|---:|
-| **SSL 编码器（MAE+CL）+ Ridge（最终模型）** | **0.384** | [0.12, 0.60] | **0.0064** | **8.03** | **97.7** |
-| SSL 编码器（MAE+CL+CORAL）+ Ridge | 0.364 | [0.11, 0.57] | 0.010 | 8.09 | 98.4 |
-| 随机编码器 + Ridge | −0.05 | [−0.33, 0.24] | 0.71 | 12.08 | 321.3 |
-| 频带功率 + Ridge | 0.05 | [−0.23, 0.31] | 0.75 | 10.30 | 167.5 |
-| 人口学 | −0.06 | [−0.34, 0.23] | 0.66 | 8.36 | 110.3 |
+**主任务：低/中/高三分类**（非周期特征 192 维 → PCA → 有序逻辑回归；每折用训练被试 33/67 百分位切档）
 
-**高/低状态焦虑分类**：非周期（1/f）斜率 + 去背景残差频带功率（192 维）→ PCA → L2 逻辑回归，5 个折划分种子 **AUC = 0.727 ± 0.018、平衡准确率 = 0.657 ± 0.028**（各种子置换 p ≤ 0.019）。事件时间轴校正后为 AUC = 0.721 ± 0.014、平衡准确率 = 0.664 ± 0.017，结论稳定。
+| 指标 | 均值 ± SD（5 个折划分种子） | 随机水平 |
+|---|---:|---:|
+| macro-AUC | **0.605 ± 0.048** | 0.5 |
+| 平衡准确率 | **0.401 ± 0.060** | 0.333 |
+| 准确率 | 0.408 ± 0.055 | 0.333 |
+| Cohen's κ | **0.104 ± 0.091** | 0 |
+| 有序 MAE | 0.741 ± 0.068 | — |
 
-**与简单基线的对照（重要）**：按 STAI 协作文档口径复现的 4 维 Fz/Pz θ+α 功率岭回归基线最好可达 **MSE 109.6 / ρ = 0.211**。SSL 在 seed 0（97.7）优于该基线，但 seed 1（117.4）劣于它，因此本项目不声称 SSL 优于手工功率特征。
+5 个种子中 **3 个置换检验显著**（p = 0.014、0.014、0.027），2 个不显著（p = 0.29、0.45）。混淆矩阵显示：**高焦虑档可较可靠识别，中间档几乎不可分**——三分类明显难于二分类。
+
+**参照任务（二分类，中位数切分）**：同一非周期特征 + PCA + L2 逻辑回归，5 个种子 **AUC = 0.727 ± 0.018、平衡准确率 = 0.657 ± 0.028**（各种子 p ≤ 0.019）。二分类只区分两端，故明显优于三分类；二者读同一份弱信号（AUC 0.73 ↔ r ≈ 0.40）。
+
+**历史参照（连续回归，非主任务）**：SSL 编码器（MAE+CL）+ Ridge，seed 0 ρ = 0.384（p = 0.0064，MAE 8.03，MSE 97.7），seed 1 ρ = 0.165。按协作文档口径复现的 4 维 Fz/Pz θ+α 功率岭回归基线最好 MSE 109.6（ρ = 0.211），故不声称 SSL 优于手工功率特征。
 
 STAI-T 与 BIS 不可预测（|ρ| ≤ 0.13，p > 0.4）。详见 [`report/结题报告.md`](report/结题报告.md)。
 

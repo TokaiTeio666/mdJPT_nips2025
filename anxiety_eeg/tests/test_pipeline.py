@@ -12,7 +12,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from anxiety_eeg.metrics import bootstrap_ci, permutation_test  # noqa: E402
+from anxiety_eeg.metrics import (  # noqa: E402
+    bootstrap_ci,
+    multiclass_metrics,
+    multiclass_permutation,
+    permutation_test,
+)
 from anxiety_eeg.windows import binary_labels, make_folds  # noqa: E402
 
 
@@ -84,3 +89,32 @@ def test_classification_bootstrap_handles_single_class_resamples():
     est, lo, hi = bootstrap_ci(y, p, "classification", "auc", n_boot=200)
     assert 0.5 <= est <= 1.0
     assert lo <= est <= hi
+
+
+def test_multiclass_perfect_prediction():
+    y = np.array([0, 1, 2] * 10)
+    proba = np.eye(3)[y]
+    m = multiclass_metrics(y, proba, n_classes=3)
+    assert m["accuracy"] == pytest.approx(1.0)
+    assert m["balanced_accuracy"] == pytest.approx(1.0)
+    assert m["macro_auc"] == pytest.approx(1.0)
+    assert m["cohen_kappa"] == pytest.approx(1.0)
+    assert m["ordinal_mae"] == pytest.approx(0.0)
+
+
+def test_multiclass_chance_level():
+    rng = np.random.default_rng(0)
+    y = np.array([0, 1, 2] * 20)
+    proba = rng.dirichlet([1, 1, 1], size=len(y))  # independent of y
+    m = multiclass_metrics(y, proba, n_classes=3)
+    assert 0.35 <= m["macro_auc"] <= 0.65  # near chance
+    assert 0.2 <= m["balanced_accuracy"] <= 0.45
+
+
+def test_multiclass_permutation_detects_signal():
+    rng = np.random.default_rng(2)
+    y = np.array([0, 1, 2] * 20)
+    proba = np.eye(3)[y] + rng.normal(scale=0.3, size=(len(y), 3))
+    res = multiclass_permutation(y, proba, "macro_auc", n_perm=500)
+    assert res["observed"] > 0.8
+    assert res["p_value"] < 0.01

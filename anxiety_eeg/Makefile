@@ -1,8 +1,8 @@
 # Reproduce the full study. Requires Python 3.11 + CUDA PyTorch.
 PY := ./.venv/Scripts/python.exe
 
-.PHONY: all data prepare ssl downstream improve assets report verify test clean
-all: data prepare ssl downstream improve assets report verify
+.PHONY: all data prepare ssl multiclass downstream improve assets report verify test clean
+all: data prepare ssl multiclass downstream improve assets report verify
 
 data:
 	$(PY) scripts/download_data.py
@@ -21,6 +21,10 @@ ssl:
 downstream:
 	bash run_downstream_matrix.sh
 	bash run_state_suite.sh
+
+multiclass:
+	$(PY) scripts/run_multiclass.py
+	$(PY) scripts/make_multiclass_assets.py
 
 improve:
 	$(PY) scripts/cache_ssl_features.py --runs ssl_align,ssl_noalign,ssl_mae,ssl_cl --seeds 0 --blocks eo,ec,all
